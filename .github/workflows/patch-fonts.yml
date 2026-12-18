@@ -16,11 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v2
       # 下载 更纱黑体
-      - name: Download latest version of Sarasa Gothic
+      - name: Download latest version of Sarasa Mono SC
         run: |
           LATEST_TAG=`curl --silent "https://api.github.com/repos/be5invis/Sarasa-Gothic/releases/latest" | jq -r .tag_name`
-          echo Downloading Sarasa Gothic ${LATEST_TAG}
-          curl -L https://github.com/be5invis/Sarasa-Gothic/releases/download/${LATEST_TAG}/sarasa-gothic-ttf-${LATEST_TAG:1}.7z -O
+          echo Downloading Sarasa Mono SC ${LATEST_TAG}
+          curl -L https://github.com/be5invis/Sarasa-Gothic/releases/download/${LATEST_TAG}/SarasaMonoSC-TTF-${LATEST_TAG:1}.7z -O
           7z x *.7z
       # 安装 FontForge
       - name: Install FontForge
