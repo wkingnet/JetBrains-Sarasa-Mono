@@ -11,6 +11,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       NERD_FONTS_VERSION: v2.1.0
     steps:
@@ -18,10 +20,11 @@ jobs:
       # 下载 更纱黑体
       - name: Download latest version of Sarasa Mono SC
         run: |
-          LATEST_TAG=`curl --silent "https://api.github.com/repos/be5invis/Sarasa-Gothic/releases/latest" | jq -r .tag_name`
-          echo Downloading Sarasa Mono SC ${LATEST_TAG}
-          curl -L https://github.com/be5invis/Sarasa-Gothic/releases/download/${LATEST_TAG}/SarasaMonoSC-TTF-${LATEST_TAG:1}.7z -O
-          7z x *.7z
+          LATEST_TAG=$(curl --fail --silent --show-error --location "https://api.github.com/repos/be5invis/Sarasa-Gothic/releases/latest" | jq -er .tag_name)
+          ARCHIVE="SarasaMonoSC-TTF-${LATEST_TAG#v}.7z"
+          echo "Downloading Sarasa Mono SC ${LATEST_TAG}"
+          curl --fail --show-error --location "https://github.com/be5invis/Sarasa-Gothic/releases/download/${LATEST_TAG}/${ARCHIVE}" --output "$ARCHIVE"
+          7z x "$ARCHIVE"
       # 安装 FontForge
       - name: Install FontForge
         run: sudo apt install fontforge -y
@@ -36,7 +39,13 @@ jobs:
         run: pip install configparser
       # 执行 修补
       - name: Patch fonts
-        run: fontforge -script font-patcher --careful --complete --no-progressbars --quiet sarasa-mono-sc-regular.ttf
+        run: |
+          FONT_FILE=$(find . -type f -iname '*sarasa*mono*sc*regular*.ttf' -print -quit)
+          if [ -z "$FONT_FILE" ]; then
+            echo "::error::Could not find the Sarasa Mono SC regular TTF after extraction"
+            exit 1
+          fi
+          fontforge -script font-patcher --careful --complete --no-progressbars --quiet "$FONT_FILE"
       # 重命名 修补完的字体
       - name: Rename patched font file
         run: mv 'Sarasa Mono SC Nerd Font Complete.ttf' Sarasa-Mono-SC-Nerd-Font-Complete.ttf
