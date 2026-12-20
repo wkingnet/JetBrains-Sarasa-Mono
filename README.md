@@ -1,4 +1,4 @@
-> 2026-12-20 16:54:15 使用copilot修复脚本
+# 2026-12-20 16:54:15 使用copilot修复脚本
 
 # JetBrains-Sarasa-Mono
 
