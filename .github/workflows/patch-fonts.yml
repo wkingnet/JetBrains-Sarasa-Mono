@@ -20,10 +20,14 @@ jobs:
       # 下载 更纱黑体
       - name: Download latest version of Sarasa Mono SC
         run: |
-          LATEST_TAG=$(curl --fail --silent --show-error --location "https://api.github.com/repos/be5invis/Sarasa-Gothic/releases/latest" | jq -er .tag_name)
+          LATEST_TAG=$(curl --fail --silent --show-error --location https://github.com/be5invis/Sarasa-Gothic/releases/latest | grep -oE '/be5invis/Sarasa-Gothic/releases/tag/[^"[:space:]]+' | sed -n '1{s|.*/||;p;}')
+          if [ -z "$LATEST_TAG" ]; then
+            echo "::error::Could not determine the latest Sarasa Gothic release tag"
+            exit 1
+          fi
           ARCHIVE="SarasaMonoSC-TTF-${LATEST_TAG#v}.7z"
           echo "Downloading Sarasa Mono SC ${LATEST_TAG}"
-          curl --fail --show-error --location "https://github.com/be5invis/Sarasa-Gothic/releases/download/${LATEST_TAG}/${ARCHIVE}" --output "$ARCHIVE"
+          curl --fail --show-error --location --retry 3 --retry-all-errors --retry-delay 2 "https://github.com/be5invis/Sarasa-Gothic/releases/download/${LATEST_TAG}/${ARCHIVE}" --output "$ARCHIVE"
           7z x "$ARCHIVE"
       # 安装 FontForge
       - name: Install FontForge
