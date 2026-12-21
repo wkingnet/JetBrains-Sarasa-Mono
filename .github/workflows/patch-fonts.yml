@@ -51,7 +51,7 @@ jobs:
           fi
           fontforge -script font-patcher \
             --careful --no-progressbars --quiet \
-            --braille complete --codicons --fontawesome --fontawesomeext \
+            --braille rectangle --codicons --fontawesome --fontawesomeext \
             --fontlogos --octicons --pomicons --powerline --powerlineextra \
             --powersymbols --weather \
             --name "JetBrains-Sarasa-Mono-Nerd" --outputdir patched "$FONT_FILE"
