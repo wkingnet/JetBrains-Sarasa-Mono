@@ -49,7 +49,12 @@ jobs:
             echo "::error::Could not find the Sarasa Mono SC regular TTF after extraction"
             exit 1
           fi
-          fontforge -script font-patcher --careful --complete --no-progressbars --quiet --name "JetBrains-Sarasa-Mono-Nerd" --outputdir patched "$FONT_FILE"
+          fontforge -script font-patcher \
+            --careful --no-progressbars --quiet \
+            --braille complete --codicons --fontawesome --fontawesomeext \
+            --fontlogos --octicons --pomicons --powerline --powerlineextra \
+            --powersymbols --weather \
+            --name "JetBrains-Sarasa-Mono-Nerd" --outputdir patched "$FONT_FILE"
       # 重命名 修补完的字体
       - name: Rename patched font file
         run: |
