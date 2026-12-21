@@ -49,19 +49,26 @@ jobs:
             echo "::error::Could not find the Sarasa Mono SC regular TTF after extraction"
             exit 1
           fi
-          fontforge -script font-patcher --careful --complete --no-progressbars --quiet "$FONT_FILE"
+          fontforge -script font-patcher --careful --complete --no-progressbars --quiet --name "JetBrains-Sarasa-Mono-Nerd" --outputdir patched "$FONT_FILE"
       # 重命名 修补完的字体
       - name: Rename patched font file
-        run: mv 'Sarasa Mono SC Nerd Font Complete.ttf' Sarasa-Mono-SC-Nerd-Font-Complete.ttf
+        run: |
+          PATCHED_FONT=$(find patched -maxdepth 1 -type f -iname '*.ttf' -print -quit)
+          if [ -z "$PATCHED_FONT" ]; then
+            echo "::error::Could not find the patched TTF"
+            exit 1
+          fi
+          fontforge -script rename-font.py "$PATCHED_FONT"
+          mv "$PATCHED_FONT" JetBrains-Sarasa-Mono-Nerd.ttf
       - uses: actions/upload-artifact@master
         with:
-          name: Sarasa Mono SC Nerd Font Complete
-          path: Sarasa-Mono-SC-Nerd-Font-Complete.ttf
+          name: JetBrains-Sarasa-Mono-Nerd
+          path: JetBrains-Sarasa-Mono-Nerd.ttf
       # 发布到 Release
       - name: Release
         uses: softprops/action-gh-release@v1
         if: startsWith(github.ref, 'refs/tags/')
         with:
-          files: Sarasa-Mono-SC-Nerd-Font-Complete.ttf
+          files: JetBrains-Sarasa-Mono-Nerd.ttf
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
