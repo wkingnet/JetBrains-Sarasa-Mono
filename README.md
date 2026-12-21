@@ -6,7 +6,7 @@
 
 
 
-你可以从 [Releases](https://github.com/jonz94/Sarasa-Mono-TC-Nerd/releases) 页面下载已经修补好的字体。
+你可以从本仓库的 [Releases](https://github.com/wkingnet/JetBrains-Sarasa-Mono/releases) 页面下载已经修补好的字体。安装后，在终端或编辑器中将字体设为 **Sarasa Mono SC Nerd Font Complete**，并重启应用；Linux 用户安装后可运行 `fc-cache -f` 刷新字体缓存。
 
 也可以直接克隆本仓库，使用GitHub Action来修补自己的字体。修补脚本来自 [adam7/delugia-code](https://github.com/adam7/delugia-code)。
 

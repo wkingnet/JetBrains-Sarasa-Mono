@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: write
     env:
-      NERD_FONTS_VERSION: v2.1.0
+      NERD_FONTS_VERSION: v3.5.1
     steps:
       - uses: actions/checkout@v2
       # 下载 更纱黑体
@@ -34,7 +34,7 @@ jobs:
         run: sudo apt install fontforge -y
       # 下载 字体修补文件
       - name: Download Font Patcher
-        run: curl -L https://raw.githubusercontent.com/ryanoasis/nerd-fonts/${NERD_FONTS_VERSION}/font-patcher --output font-patcher
+        run: curl --fail --show-error --location --retry 3 --retry-all-errors --retry-delay 2 "https://raw.githubusercontent.com/ryanoasis/nerd-fonts/${NERD_FONTS_VERSION}/font-patcher" --output font-patcher
       # 下载 Nerd Font修补字体
       - name: Download nerd fonts
         run: sh download-nerd-fonts.sh
